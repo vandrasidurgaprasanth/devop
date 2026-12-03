@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Interactive Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .counter {
+      margin-top: 18px;
+      font-weight: 600;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="greeting">Hello there!</h1>
+    <p id="message">This page uses internal CSS and JavaScript in a single file.</p>
+    <button class="btn" id="actionBtn" type="button">Click Me</button>
+    <div class="counter" id="counterText">Clicks: 0</div>
+  </main>
+
+  <script>
+    const btn = document.getElementById("actionBtn");
+    const greeting = document.getElementById("greeting");
+    const message = document.getElementById("message");
+    const counterText = document.getElementById("counterText");
+
+    let count = 0;
+
+    btn.addEventListener("click", () => {
+      count += 1;
+      counterText.textContent = `Clicks: ${count}`;
+
+      if (count === 1) {
+        greeting.textContent = "Nice click!";
+        message.textContent = "JavaScript updated this text without reloading the page.";
+      }
+    });
+  </script>
+</body>
+</html>
